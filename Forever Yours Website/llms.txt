@@ -1,49 +1,105 @@
-# Forever Yours by Rose Renuu
+# Jesus Forever Yours
 
-> Forever Yours is a 24-day Christian devotional of intimate love letters written from God's heart to yours. Written by Rose Renuu. Available as a digital PDF ($10).
+> Jesus Forever Yours is a Christian devotional app by Rose Renuu LLC. It is free on the App Store at https://apps.apple.com/us/app/jesus-forever-yours/id6758735416 and on Google Play at https://play.google.com/store/apps/details?id=com.jesusforeveryours.foreveryours. The same ministry publishes Forever Yours, a 24 day love letter devotional book.
 
-## About the Book
+Contact: support@jesusforeveryours.com
 
-Forever Yours contains 24 personal love letters from God paired with Scripture and journaling space. Readers describe it as a powerful daily devotional that brought them closer to Jesus, gave them peace in seasons of grief and anxiety, and opened conversations about faith. Over 500 five-star reviews.
+## About
 
-## The Jesus Forever Yours App
+Jesus Forever Yours brings a love letter from God each morning, the verse of the day, and a prayer. It includes the whole Bible (NLT and KJV free; BSB, WEB, and ASV with Pro), Deep Study, Christian verse carousels, Bible Buddy, and the Forever Yours devotional.
 
-Jesus Forever Yours is a free Christian app for iPhone and Android by Rose Renuu. Every morning it brings a love letter from God, the verse of the day, and a prayer. It also includes the whole Bible to scroll one verse at a time (NLT and KJV free; BSB, WEB, and ASV with Pro), Deep Study, Christian verse carousels to save and share, Bible Buddy (a gentle Bible chat companion), and the Forever Yours devotional. Pro unlocks every translation, 50x more Bible Buddy chat, Deep Study, unlimited carousel saves, digital devotionals, and Scan & Search.
+Forever Yours is a 24 day Christian devotional of love letters written from God's heart to yours, with Scripture and space to journal. The digital edition is $10.
 
-- App Store: https://apps.apple.com/us/app/jesus-forever-yours/id6758735416
-- Google Play: https://play.google.com/store/apps/details?id=com.jesusforeveryours.foreveryours
+## Main pages
 
-## About the Author
+- [Home](https://jesusforeveryours.com/): The Jesus Forever Yours app, App Store and Google Play buttons, and the Forever Yours book
+- [Digital book](https://jesusforeveryours.com/digital): Forever Yours 24 day love letter devotional, $10 instant download
+- [Free sample](https://jesusforeveryours.com/sample): Read Day 1 and Day 24 of Forever Yours
+- [Verse library](https://jesusforeveryours.com/verses/): Bible verse topic pages in the New Living Translation
+- [Contact](https://jesusforeveryours.com/contact): Write to support@jesusforeveryours.com
+- [Privacy](https://jesusforeveryours.com/privacy): Privacy policy
+- [Terms](https://jesusforeveryours.com/terms): Terms of use
 
-Rose Renuu grew up worshipping Hindu gods in Nepal and encountered Jesus for the first time at age 24. Her testimony of faith transformation inspired her to write Forever Yours so others could experience God's intimate, personal love.
+## Verse topic pages
 
-## Key Pages
+- [Bible verses for Advent](https://jesusforeveryours.com/verses/advent/): NLT verses for waiting and hope before Christmas
+- [Bible verses about anger](https://jesusforeveryours.com/verses/anger/): NLT verses about anger and a calm spirit
+- [Bible verses for anxiety](https://jesusforeveryours.com/verses/anxiety/): NLT verses for worry and a quieter mind
+- [Bible verses for athletes](https://jesusforeveryours.com/verses/athletes/): NLT verses for game day courage and endurance
+- [Bible verses for baptism](https://jesusforeveryours.com/verses/baptism/): NLT verses for baptism and new life in Christ
+- [Prayers and verses before surgery](https://jesusforeveryours.com/verses/before-surgery/): NLT verses and a prayer before surgery
+- [Birthday Bible verses](https://jesusforeveryours.com/verses/birthday/): NLT birthday verses and blessings for cards
+- [Bible verses about caregivers](https://jesusforeveryours.com/verses/caregivers/): NLT verses for those who care for others
+- [Christmas Bible verses](https://jesusforeveryours.com/verses/christmas/): NLT Christmas verses for the birth of Jesus
+- [Bible verses about comfort](https://jesusforeveryours.com/verses/comfort/): NLT verses of comfort when life is heavy
+- [Bible verses about contentment](https://jesusforeveryours.com/verses/contentment/): NLT verses about being content in Christ
+- [Bible verses about creation](https://jesusforeveryours.com/verses/creation/): NLT verses about creation and the natural world
+- [Bible verses about depression](https://jesusforeveryours.com/verses/depression/): NLT verses for hard days and low spirits
+- [Bible verses for election day](https://jesusforeveryours.com/verses/election-day/): NLT verses for praying for a nation
+- [Bible verses about encouragement](https://jesusforeveryours.com/verses/encouragement/): NLT encouraging verses to share and keep
+- [Bible verses for exams](https://jesusforeveryours.com/verses/exams/): NLT verses for exams, study, and test nerves
+- [Bible verses about faith](https://jesusforeveryours.com/verses/faith/): NLT verses about faith and trusting God
+- [Bible verses about family](https://jesusforeveryours.com/verses/family/): NLT verses about family and the home
+- [Bible verses about fear](https://jesusforeveryours.com/verses/fear/): NLT verses for fear and courage
+- [Bible verses about fellowship](https://jesusforeveryours.com/verses/fellowship/): NLT verses about church and Christian community
+- [Bible verses about forgiveness](https://jesusforeveryours.com/verses/forgiveness/): NLT verses about forgiving and being forgiven
+- [Bible verses about friendship](https://jesusforeveryours.com/verses/friendship/): NLT verses about friendship and loyal love
+- [Bible verses about generosity](https://jesusforeveryours.com/verses/generosity/): NLT verses about giving and open hands
+- [Bible verses about God's plan](https://jesusforeveryours.com/verses/gods-plan/): NLT verses about God's plan and purpose
+- [Bible verses for graduation](https://jesusforeveryours.com/verses/graduation/): NLT verses for graduation and new beginnings
+- [Bible verses about gratitude](https://jesusforeveryours.com/verses/gratitude/): NLT verses about gratitude and thanksgiving
+- [Bible verses about grief](https://jesusforeveryours.com/verses/grief/): NLT verses for grief and loss
+- [Bible verses about growing older](https://jesusforeveryours.com/verses/growing-older/): NLT verses for growing older with God
+- [Bible verses about hard work](https://jesusforeveryours.com/verses/hard-work/): NLT verses about work done with a willing heart
+- [Bible verses about healing](https://jesusforeveryours.com/verses/healing/): NLT verses for healing and asking God for help
+- [Bible verses about heaven](https://jesusforeveryours.com/verses/heaven/): NLT verses about heaven and the hope of home
+- [Bible verses about the Holy Spirit](https://jesusforeveryours.com/verses/holy-spirit/): NLT verses about the Holy Spirit
+- [Bible verses about honesty](https://jesusforeveryours.com/verses/honesty/): NLT verses about honesty and integrity
+- [Bible verses about hope](https://jesusforeveryours.com/verses/hope/): NLT verses about hope that holds
+- [Bible verses about humility](https://jesusforeveryours.com/verses/humility/): NLT verses about humility and a gentle heart
+- [Bible verses about identity](https://jesusforeveryours.com/verses/identity/): NLT verses about who God says you are
+- [Bible verses before a job interview](https://jesusforeveryours.com/verses/job-interview/): NLT verses before a job interview
+- [Bible verses about joy](https://jesusforeveryours.com/verses/joy/): NLT verses about joy in the Lord
+- [Bible verses for kids](https://jesusforeveryours.com/verses/kids/): Short NLT verses for kids to hear and memorize
+- [Bible verses about kindness](https://jesusforeveryours.com/verses/kindness/): NLT verses about kindness
+- [Bible verses about leadership](https://jesusforeveryours.com/verses/leadership/): NLT verses about leading by serving others
+- [Bible verses about loneliness](https://jesusforeveryours.com/verses/loneliness/): NLT verses for when you feel alone
+- [Bible verses about love](https://jesusforeveryours.com/verses/love/): NLT verses about the love of God
+- [Bible verses about marriage](https://jesusforeveryours.com/verses/marriage/): NLT verses about marriage, love, and hard days
+- [Bible verses for men](https://jesusforeveryours.com/verses/men/): NLT verses for men on courage and faith
+- [Bible verses about money](https://jesusforeveryours.com/verses/money/): NLT verses about money and contentment
+- [Morning Bible verse for today](https://jesusforeveryours.com/verses/morning/): Morning Bible verses and a prayer to start the day
+- [Bible verses for a new home](https://jesusforeveryours.com/verses/new-home/): NLT verses for moving into a new home
+- [Bible verses for a new job](https://jesusforeveryours.com/verses/new-job/): NLT verses for starting a new job
+- [Bible verses for a new mom](https://jesusforeveryours.com/verses/new-mom/): NLT verses for a new mom
+- [Bible verses for the new year](https://jesusforeveryours.com/verses/new-year/): NLT verses for a new year
+- [Bible verses for nurses](https://jesusforeveryours.com/verses/nurses/): NLT verses for nurses and healthcare workers
+- [Bible verses about patience](https://jesusforeveryours.com/verses/patience/): NLT verses about patience and waiting
+- [Bible verses about peace](https://jesusforeveryours.com/verses/peace/): NLT verses about the peace of God
+- [Bible verses for the loss of a pet](https://jesusforeveryours.com/verses/pet-loss/): NLT verses for the loss of a pet
+- [Bible verses about prayer](https://jesusforeveryours.com/verses/prayer/): NLT verses about prayer
+- [Bible verses about protection](https://jesusforeveryours.com/verses/protection/): NLT verses about God's protection
+- [Psalm 91 prayer for protection](https://jesusforeveryours.com/verses/psalm-91/): Psalm 91 as a prayer for protection, in the NLT
+- [Bible verses for safe travels](https://jesusforeveryours.com/verses/safe-travels/): NLT verses for safe travels
+- [Bible verses about salvation](https://jesusforeveryours.com/verses/salvation/): NLT verses about salvation and grace
+- [Bible verses for sleep](https://jesusforeveryours.com/verses/sleep/): NLT verses for rest and sleep
+- [Bible verses about strength](https://jesusforeveryours.com/verses/strength/): NLT verses about strength for hard days
+- [Bible verses for teachers](https://jesusforeveryours.com/verses/teachers/): NLT verses for teachers
+- [Bible verses about tired](https://jesusforeveryours.com/verses/tired/): NLT verses for when you are tired and weary
+- [Bible verses about trust](https://jesusforeveryours.com/verses/trust/): NLT verses about trusting God
+- [Bible verses about veterans](https://jesusforeveryours.com/verses/veterans/): NLT verses for Veterans Day and military service
+- [Wedding Bible verses](https://jesusforeveryours.com/verses/wedding/): NLT wedding scriptures for a ceremony or card
+- [Bible verses about wisdom](https://jesusforeveryours.com/verses/wisdom/): NLT verses about wisdom
+- [Bible verses for women](https://jesusforeveryours.com/verses/women/): NLT verses for women
+- [Bible verses about worship](https://jesusforeveryours.com/verses/worship/): NLT verses about worship and praise
 
-- Homepage: https://jesusforeveryours.com
-- Digital PDF ($10, instant download): https://jesusforeveryours.com/digital
-- Free Sample (read Day 1 & Day 24): https://jesusforeveryours.com/sample
-- Contact: https://jesusforeveryours.com/contact
+## Other languages
 
-## Topics & Keywords
+Homepages are also published in Arabic, Chinese (Simplified), Danish, Dutch, Filipino, Finnish, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Nepali, Norwegian, Polish, Portuguese (Brazil), Portuguese (Portugal), Russian, Spanish, Swahili, and Swedish. Localized verse pages include German strength, morning, and birthday, plus Hindi and Filipino exam pages.
 
-Christian devotional, love letters from God, 24-day devotional, daily devotional, Jesus devotional, faith devotional, Christian book for men and women, Christian gift for teens, devotional for all ages, Christian gift, Scripture devotional, journaling devotional, Rose Renuu, God's love, intimate relationship with Jesus, Christian book 2025, best Christian devotional
-
-## Frequently Asked Questions
-
-Q: What is Forever Yours?
-A: Forever Yours is a 24-day Christian devotional book containing intimate love letters written from God's heart to yours, each paired with Scripture and journaling space.
-
-Q: Who wrote Forever Yours?
-A: Rose Renuu, a faith author whose testimony includes growing up in Nepal and encountering Jesus at age 24.
-
-Q: How much does Forever Yours cost?
-A: The digital PDF is $10 with instant download.
-
-Q: Where can I buy Forever Yours?
-A: Visit https://jesusforeveryours.com to get the digital edition.
-
-Q: Is there a free sample?
-A: Yes! You can read Day 1 and Day 24 for free at https://jesusforeveryours.com/sample.
-
-Q: What do readers say about Forever Yours?
-A: Over 500 five-star reviews. Readers say it brought them back to a deeper relationship with God, gave them peace in difficult seasons, and opened conversations about faith with loved ones.
+- [German homepage](https://jesusforeveryours.com/de/)
+- [Bibelverse über Stärke](https://jesusforeveryours.com/de/verses/strength/): Luther 1912 verses about strength
+- [Bibelvers für den Morgen](https://jesusforeveryours.com/de/verses/morning/): Luther 1912 morning verses
+- [Bibelverse zum Geburtstag](https://jesusforeveryours.com/de/verses/birthday/): Luther 1912 birthday verses
+- [Hindi exam verses](https://jesusforeveryours.com/hi/verses/exams/): IRV verses for exams and study
+- [Filipino exam verses](https://jesusforeveryours.com/fil/verses/exams/): Ang Dating Biblia 1905 verses for exams

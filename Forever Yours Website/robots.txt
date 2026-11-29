@@ -7,7 +7,47 @@ Disallow: /404.html
 
 Sitemap: https://jesusforeveryours.com/sitemap.xml
 
-# AI/LLM Discoverability
-# https://llmstxt.org
-Allow: /llms.txt
-Allow: /llms-full.txt
+# AI crawlers (llmstxt.org). Same public pages as everyone else.
+User-agent: GPTBot
+Allow: /
+Disallow: /d/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /d/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /d/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /d/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /d/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /d/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /d/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /d/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /d/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /d/
+
+User-agent: CCBot
+Allow: /
+Disallow: /d/
