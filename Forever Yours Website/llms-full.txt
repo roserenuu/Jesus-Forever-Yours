@@ -95,7 +95,7 @@ Forever Yours is a 24 day Christian devotional of love letters written from God'
 
 ## Other languages
 
-Homepages are also published in Arabic, Chinese (Simplified), Danish, Dutch, Filipino, Finnish, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Nepali, Norwegian, Polish, Portuguese (Brazil), Portuguese (Portugal), Russian, Spanish, Swahili, and Swedish. Localized verse pages include German strength, morning, and birthday, plus Hindi and Filipino exam pages.
+Homepages are also published in Arabic, Chinese (Simplified), Danish, Dutch, Filipino, Finnish, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Nepali, Norwegian, Polish, Portuguese (Brazil), Portuguese (Portugal), Russian, Spanish, Swahili, and Swedish. Localized verse pages include German strength, morning, and birthday, plus Hindi and Filipino exam pages, and a Filipino nurses page.
 
 - [German homepage](https://jesusforeveryours.com/de/)
 - [Bibelverse über Stärke](https://jesusforeveryours.com/de/verses/strength/): Luther 1912 verses about strength
@@ -103,6 +103,7 @@ Homepages are also published in Arabic, Chinese (Simplified), Danish, Dutch, Fil
 - [Bibelverse zum Geburtstag](https://jesusforeveryours.com/de/verses/birthday/): Luther 1912 birthday verses
 - [Hindi exam verses](https://jesusforeveryours.com/hi/verses/exams/): IRV verses for exams and study
 - [Filipino exam verses](https://jesusforeveryours.com/fil/verses/exams/): Ang Dating Biblia 1905 verses for exams
+- [Filipino nurse verses](https://jesusforeveryours.com/fil/verses/nurses/): Ang Dating Biblia 1905 verses for nurses and healthcare workers
 
 ## Optional reading
 
@@ -110,4 +111,4 @@ Homepages are also published in Arabic, Chinese (Simplified), Danish, Dutch, Fil
 - [App Store](https://apps.apple.com/us/app/jesus-forever-yours/id6758735416): Jesus Forever Yours for iPhone
 - [Google Play](https://play.google.com/store/apps/details?id=com.jesusforeveryours.foreveryours): Jesus Forever Yours for Android
 
-English verse pages quote the New Living Translation and keep Tyndale's credit line. German verse pages quote Luther 1912. Hindi exam verses quote the Indian Revised Version. Filipino exam verses quote Ang Dating Biblia 1905.
+English verse pages quote the New Living Translation and keep Tyndale's credit line. German verse pages quote Luther 1912. Hindi exam verses quote the Indian Revised Version. Filipino exam and nurses verses quote Ang Dating Biblia 1905.
