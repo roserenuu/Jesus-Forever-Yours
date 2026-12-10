@@ -118,3 +118,16 @@ a.vl-chip:hover{border-color:var(--accent);color:var(--accent)}
  .vl-end{padding-bottom:72px}
  .vf-top{grid-template-columns:1fr 1fr;gap:28px}.vf-brand{grid-column:1/-1}
 }
+
+/* Verse explanations and exam-week plan table */
+.vl-explain{margin:-6px 4px 12px}
+.vl-explain p{font-size:17px;line-height:1.8;margin-bottom:14px}
+.vl-explain p:last-child{margin-bottom:0}
+.vl-explain strong{color:var(--ink);font-weight:600}
+.vl-plan-wrap{overflow-x:auto;margin-top:8px;border:1px solid var(--border-light);border-radius:20px;background:var(--white)}
+.vl-plan{width:100%;border-collapse:collapse;font-size:16px;line-height:1.6;color:var(--ink-soft)}
+.vl-plan th,.vl-plan td{text-align:left;vertical-align:top;padding:14px 18px;border-bottom:1px solid var(--border-light)}
+.vl-plan thead th{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);font-weight:600}
+.vl-plan tbody th{color:var(--ink);font-weight:600;white-space:nowrap}
+.vl-plan tbody tr:last-child th,.vl-plan tbody tr:last-child td{border-bottom:0}
+@media (max-width:600px){.vl-plan{font-size:15px}.vl-plan th,.vl-plan td{padding:12px 12px}}
