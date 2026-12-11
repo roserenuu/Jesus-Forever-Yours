@@ -485,7 +485,7 @@
   $("mSound").addEventListener("click", () => { save.muted = !save.muted; persist(); setUI(); if (!save.muted) sfx.point(); });
   $("bAgain").addEventListener("click", () => { reset(); state = "ready"; bigShown = false; setUI(); });
   function share() {
-    const text = (save.name ? who() + ": " : "") + tr("shareText", { n: score }) + " " + SHARE_URL;
+    const text = tr("shareText", { n: score }) + " " + SHARE_URL;
     const copy = () => { try { navigator.clipboard.writeText(text).then(() => toast(tr("copied")), () => toast(tr("noCopy"))); } catch (e) { toast(tr("noCopy")); } };
     try { if (navigator.share) { navigator.share({ text }).catch(copy); return; } } catch (e) {}
     copy();
