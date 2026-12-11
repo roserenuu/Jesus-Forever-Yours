@@ -325,18 +325,8 @@
     return ac;
   }
   // Phones only let sound start from a finished tap (finger lifted), not from the touch going down, so wake the sound there.
-  // iPhones mute web sound while the ring/silent switch is on silent. Marking the page as "playback" lets the game be heard
-  // anyway (the Sound button in the game still turns it off). Older iPhones need a silent looping clip to do the same.
-  let hush = null;
-  function loudOnSilent() {
-    if (save.muted) { if (hush) hush.pause(); return; }
-    try { if (navigator.audioSession) { navigator.audioSession.type = "playback"; return; } } catch (e) {}
-    if (!/iPhone|iPad|iPod/.test(navigator.userAgent) && !(/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) return;
-    try {
-      if (!hush) { hush = new Audio("data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA=="); hush.loop = true; hush.setAttribute("playsinline", ""); hush.volume = 0.01; }
-      if (hush.paused) { const pr = hush.play(); if (pr && pr.catch) pr.catch(() => {}); }
-    } catch (e) {}
-  }
+  // Respect the phone's ring/silent switch: on silent, the game stays quiet.
+  function loudOnSilent() { try { if (navigator.audioSession) navigator.audioSession.type = "ambient"; } catch (e) {} }
   function unlockAudio() {
     loudOnSilent();
     try {
@@ -347,7 +337,6 @@
   }
   for (const ev of ["touchend", "pointerup", "click", "keydown"]) document.addEventListener(ev, unlockAudio, { capture: true, passive: true });
   document.addEventListener("visibilitychange", () => { if (!document.hidden && ac && ac.state !== "running") { try { ac.resume(); } catch (e) {} } });
-  document.addEventListener("visibilitychange", () => { if (hush) { if (document.hidden) hush.pause(); else if (!save.muted) loudOnSilent(); } });
   function beep(freq, dur, type, vol, slide, delay) {
     if (save.muted) return;
     try {
