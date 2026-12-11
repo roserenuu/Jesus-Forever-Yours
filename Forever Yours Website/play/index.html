@@ -285,7 +285,19 @@
   const birdName = k => tr(k);
   const birdNeed = k => BIRDS[k].app ? tr("needApp") : BIRDS[k].best ? tr("needBest", { n: BIRDS[k].best }) : tr("needStart");
   const who = () => (flagEmoji(save.flag) + " " + (save.name || "")).trim();
-  function applyLang() { document.documentElement.lang = save.lang; document.querySelectorAll(".overlay").forEach(el => { el.dir = save.lang === "ar" ? "rtl" : "ltr"; }); document.querySelectorAll("[data-i]").forEach(el => { el.textContent = tr(el.dataset.i); }); }
+  // Verses and explanations in the player's language load on demand from verses/<lang>.json; English (NLT) is built in.
+  const VPACK = {}, VLANGS = "es pt fr de it nl da nb sv fi pl ru ja ko zh hi ne ar fil sw".split(" ");
+  function vPack() { const k = VPACK[save.lang]; return k && k.v ? k : null; }
+  function vOf(i) { const k = vPack(); return k ? k.v[i] : VERSES[i]; }
+  function nOf(i) { const k = vPack(); return k && k.n ? k.n[i] : NOTES[i]; }
+  function vLabel() { const k = vPack(); return k ? k.label : "NLT"; }
+  function vCredit() { const k = vPack(); return k ? k.credit : NLT_CREDIT; }
+  function loadVerses() {
+    const l = save.lang; if (!VLANGS.includes(l) || VPACK[l]) return;
+    VPACK[l] = {};
+    fetch("verses/" + l + ".json?v=1").then(r => r.ok ? r.json() : null).then(j => { if (j && j.v && j.v.length === VERSES.length) VPACK[l] = j; else delete VPACK[l]; }).catch(() => { delete VPACK[l]; });
+  }
+  function applyLang() { loadVerses(); document.documentElement.lang = save.lang; document.querySelectorAll(".overlay").forEach(el => { el.dir = save.lang === "ar" ? "rtl" : "ltr"; }); document.querySelectorAll("[data-i]").forEach(el => { el.textContent = tr(el.dataset.i); }); }
   // Username filter: blocks profanity and names that mock God. (A shared leaderboard must repeat this check on the server.)
   const BAD_ANY = "fuck shit bitch cunt dick cock pussy penis vagina porn nigger nigga faggot whore slut nazi hitler bastard asshole satan lucifer antichrist anticrist devil demon beelzebub belzebu baphomet godisdead hategod hatejesus hatechrist nogod jesusisfake godisfake fakegod fakejesus jesussucks godsucks christsucks mierda pendej cabron merda caralho putain salope encule diablo diabo".split(" ");
   const BAD_WORD = "ass hell damn cum sex sexy hoe tit tits piss crap kkk rape fag anal puta puto verga foda porra".split(" ");
@@ -404,7 +416,7 @@
     persist(); submitScore();
 
     const notes = [];
-    if (got !== null) notes.push(tr("nVerse", { x: "<b>" + VERSES[got][1] + "</b>" }));
+    if (got !== null) notes.push(tr("nVerse", { x: "<b>" + vOf(got)[1] + "</b>" }));
     if (newBest) Object.keys(BIRDS).forEach(k => { const b = BIRDS[k]; if (b.best && best >= b.best && score - 0 >= b.best && prevBest < b.best) notes.push(tr("nBird", { x: "<b>" + birdName(k) + "</b>" })); });
     prevBest = best;
     $("lScore").textContent = $("bScore").textContent = score;
@@ -412,8 +424,8 @@
     $("lWho").textContent = who(); $("lWho").hidden = !save.name;
     $("lCrown").innerHTML = $("bCrown").innerHTML = "";
     $("lNote").innerHTML = notes.join("<br>"); $("lNote").hidden = !notes.length;
-    const v = got !== null ? VERSES[got] : dailyVerse;
-    $("bVerse").innerHTML = ""; { const h = document.createElement("span"); h.className = "hl"; h.style.background = HL[Math.max(0, VERSES.indexOf(v)) % HL.length]; h.textContent = v[0]; $("bVerse").append(h); } $("bRef").textContent = v[1] + " \u00B7 NLT";
+    const vi = got !== null ? got : Math.max(0, VERSES.indexOf(dailyVerse)), v = vOf(vi);
+    $("bVerse").innerHTML = ""; { const h = document.createElement("span"); h.className = "hl"; h.style.background = HL[vi % HL.length]; h.textContent = v[0]; $("bVerse").append(h); } $("bRef").textContent = v[1] + " \u00B7 " + vLabel();
     $("bTitle").textContent = tr(newBest ? "newBest" : "well");
     const big = (newBest && score >= 5) || save.runs % 4 === 0;
     setTimeout(() => { if (state !== "over") return; bigShown = big; if (!big && notes.length === 0) {} setUI(); if (big && notes.length) toast(notes[0].replace(/<[^>]+>/g, "")); }, 500);
@@ -444,8 +456,8 @@
     if (kind === "verses") {
       $("pTitle").textContent = tr("vTitle");
       $("pHint").textContent = tr("vHint", { a: save.verses.length, b: VERSES.length });
-      VERSES.forEach((v, i) => {
-        const has = save.verses.includes(i), d = document.createElement(has ? "button" : "div");
+      VERSES.forEach((_, i) => {
+        const v = vOf(i), has = save.verses.includes(i), d = document.createElement(has ? "button" : "div");
         d.className = "vrow" + (has ? "" : " locked");
         if (has) {
           d.type = "button";
@@ -457,15 +469,15 @@
         } else d.textContent = tr("vLocked", { n: i + 1 });
         list.append(d);
       });
-      { const c = document.createElement("p"); c.className = "vcredit"; c.textContent = NLT_CREDIT; list.append(c); }
+      { const c = document.createElement("p"); c.className = "vcredit"; c.textContent = vCredit(); list.append(c); }
     } else if (kind === "verse") {
-      const v = VERSES[arg], cut = v[1].lastIndexOf(":");
+      const v = vOf(arg), cut = v[1].lastIndexOf(":");
       $("pTitle").textContent = v[1].slice(0, cut);
-      $("pHint").textContent = tr("vNum", { n: v[1].slice(cut + 1) }) + " \u00B7 NLT"; $("pHint").classList.add("vnum");
+      $("pHint").textContent = tr("vNum", { n: v[1].slice(cut + 1) }) + " \u00B7 " + vLabel(); $("pHint").classList.add("vnum");
       const t = document.createElement("p"); t.className = "vtext";
       const h = document.createElement("span"); h.className = "hl"; h.style.background = HL[arg % HL.length]; h.textContent = v[0]; t.append(h);
       const n = document.createElement("div"); n.className = "vnote";
-      NOTES[arg].forEach(x => { const para = document.createElement("p"); para.textContent = x; n.append(para); });
+      nOf(arg).forEach(x => { const para = document.createElement("p"); para.textContent = x; n.append(para); });
       const back = document.createElement("button"); back.type = "button"; back.className = "btn btn-ghost"; back.textContent = "\u2039 " + tr("vBack");
       back.addEventListener("click", () => openPanel("verses"));
       list.append(t, n, back); list.scrollTop = 0;
