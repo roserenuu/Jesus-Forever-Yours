@@ -651,7 +651,7 @@
   function addScore(n) {
     score += n;
     const s = score < 10 ? 0 : score < 25 ? 1 : score < 50 ? 2 : 3 + Math.floor((score - 50) / 25);
-    if (s > stage) { stage = s; banner = stageName(s % 5); bannerT = 2.6; sfx.stage(); }
+    if (s > stage) { stage = s; sfx.stage(); }
   }
 
   // ---------- colour helpers ----------
