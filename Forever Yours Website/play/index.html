@@ -380,12 +380,13 @@
   // ---------- game state ----------
   let state = "ready", bigShown = false, panelOpen = false;
   let dove, cols, lights, parts, score, t = 0, scroll = 0, overAt = 0, flash = 0, shake = 0;
-  let mood = 0, stage = 0, banner = "", bannerT = 0, runLights = 0;
+  let mood = 0, readyMood = 0, stage = 0, banner = "", bannerT = 0, runLights = 0;
 
   function reset() {
     dove = { y: H * 0.19, vy: 0 };
     cols = []; lights = []; parts = [];
     score = 0; runLights = 0; flash = 0; shake = 0; stage = 0; bannerT = 0;
+    mood = ((mood % 5) + 5) % 5; readyMood = mood > 2.5 ? 5 : 0;   // drift on to the nearest morning
     spawn(W + 140);
   }
   function spawn(x) {
@@ -393,7 +394,7 @@
     cols.push({ x, gy: min + Math.random() * (max - min), passed: false, seed: Math.random() * 10 });
     if (Math.random() < 0.5) lights.push({ x: x + SPACING / 2 + COL_W / 2, y: 80 + Math.random() * (GROUND - 170), got: false });
   }
-  function begin() { state = "play"; bigShown = false; setUI(); dove.vy = FLAP; sfx.flap(); track("play"); }
+  function begin() { if (mood > 2.5) mood -= 5; state = "play"; bigShown = false; setUI(); dove.vy = FLAP; sfx.flap(); track("play"); }
   function tap() {
     if (panelOpen || bigShown) return;
     if (state === "ready") begin();
@@ -586,7 +587,7 @@
     if (flash > 0) flash = Math.max(0, flash - dt * 3);
     if (shake > 0) shake = Math.max(0, shake - dt);
     if (bannerT > 0) bannerT -= dt;
-    const target = state === "ready" ? 0 : stage;
+    const target = state === "ready" ? readyMood : stage;
     mood += (target - mood) * Math.min(1, dt * 0.9);
     for (const p of parts) { p.life -= dt * (p.kind === "text" ? 1.2 : 1.1); p.x += (p.vx || 0) * dt; p.y += (p.vy || 0) * dt; if (p.kind !== "text") p.vy += 380 * dt; }
     parts = parts.filter(p => p.life > 0);
@@ -620,33 +621,37 @@
       if (dove.y + DOVE_R >= GROUND) { dove.y = GROUND - DOVE_R; endGame(); }
     } else if (dove.y + DOVE_R >= GROUND) { dove.y = GROUND - DOVE_R; dove.vy = 0; }
   }
+  const STX = {"en": ["Morning light", "New dawn"], "es": ["Luz de la ma\u00f1ana", "Nuevo amanecer"], "pt": ["Luz da manh\u00e3", "Novo amanhecer"], "fr": ["Lumi\u00e8re du matin", "Nouvelle aube"], "de": ["Morgenlicht", "Neue Morgenr\u00f6te"], "it": ["Luce del mattino", "Nuova alba"], "nl": ["Ochtendlicht", "Nieuwe dageraad"], "da": ["Morgenlys", "Ny daggry"], "nb": ["Morgenlys", "Ny daggry"], "sv": ["Morgonljus", "Ny gryning"], "fi": ["Aamun valo", "Uusi aamunkoitto"], "pl": ["\u015awiat\u0142o poranka", "Nowy \u015bwit"], "ru": ["\u0423\u0442\u0440\u0435\u043d\u043d\u0438\u0439 \u0441\u0432\u0435\u0442", "\u041d\u043e\u0432\u044b\u0439 \u0440\u0430\u0441\u0441\u0432\u0435\u0442"], "ja": ["\u671d\u306e\u5149", "\u65b0\u3057\u3044\u591c\u660e\u3051"], "ko": ["\uc544\uce68 \ud587\uc0b4", "\uc0c8\ub85c\uc6b4 \uc0c8\ubcbd"], "zh": ["\u6668\u5149", "\u65b0\u7684\u9ece\u660e"], "hi": ["\u0938\u0941\u092c\u0939 \u0915\u0940 \u0930\u094b\u0936\u0928\u0940", "\u0928\u0908 \u092d\u094b\u0930"], "ne": ["\u092c\u093f\u0939\u093e\u0928\u0915\u094b \u0909\u091c\u094d\u092f\u093e\u0932\u094b", "\u0928\u092f\u093e\u0901 \u092c\u093f\u0939\u093e\u0928\u0940"], "ar": ["\u0646\u0648\u0631 \u0627\u0644\u0635\u0628\u0627\u062d", "\u0641\u062c\u0631 \u062c\u062f\u064a\u062f"], "id": ["Cahaya pagi", "Fajar baru"], "fil": ["Liwanag ng umaga", "Bagong bukang liwayway"], "sw": ["Nuru ya asubuhi", "Alfajiri mpya"]};
+  function stageName(k) { return k >= 1 && k <= 3 ? tr("st" + k) : (STX[save.lang] || STX.en)[k === 0 ? 0 : 1]; }
   function addScore(n) {
     score += n;
-    let s = 0; STAGES.forEach((st, i) => { if (score >= st.at) s = i; });
-    if (s > stage) { stage = s; banner = tr("st" + s); bannerT = 2.6; sfx.stage(); }
+    const s = score < 10 ? 0 : score < 25 ? 1 : score < 50 ? 2 : 3 + Math.floor((score - 50) / 25);
+    if (s > stage) { stage = s; banner = stageName(s % 5); bannerT = 2.6; sfx.stage(); }
   }
 
   // ---------- colour helpers ----------
   const rgb = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
   const PAL = {
-    top:   ["#8fd3f4", "#3fa9f5", "#6a4c93", "#0f1a3c"],
-    mid:   ["#cfeefc", "#9ddcff", "#f7907a", "#2a3a6e"],
-    low:   ["#ffe9c9", "#e6f7ff", "#ffd8a0", "#5b6aa0"],
-    seaA:  ["#7fd8dc", "#3fd0cf", "#e39a8e", "#2f4583"],
-    seaB:  ["#3aa6c4", "#1f9fc0", "#7a6fa8", "#18265a"],
-    sand:  ["#f6dfb0", "#f8e6b8", "#eabf8e", "#727aa0"],
-    sandD: ["#e3c489", "#e6cc92", "#cf9d6c", "#585f86"],
-    cloud: ["#ffffff", "#ffffff", "#ffe1d6", "#b4c0e6"],
-    cloudO:["#7fb0cf", "#6fa8dc", "#b06c86", "#34407a"],
-    wall:  ["#f0cd86", "#f3d38c", "#e0a56c", "#8088b0"],
-    wallD: ["#d9ae62", "#dcb468", "#c3824e", "#5f6790"],
-    isle:  ["#7fbf9a", "#59b889", "#7a5a8c", "#1c2a58"]
+    top:   ["#8fd3f4", "#3fa9f5", "#6a4c93", "#0f1a3c", "#3b3f7a"],
+    mid:   ["#cfeefc", "#9ddcff", "#f7907a", "#2a3a6e", "#c9809c"],
+    low:   ["#ffe9c9", "#e6f7ff", "#ffd8a0", "#5b6aa0", "#ffc79c"],
+    seaA:  ["#7fd8dc", "#3fd0cf", "#e39a8e", "#2f4583", "#8a86bd"],
+    seaB:  ["#3aa6c4", "#1f9fc0", "#7a6fa8", "#18265a", "#3d4a88"],
+    sand:  ["#f6dfb0", "#f8e6b8", "#eabf8e", "#727aa0", "#cfae9f"],
+    sandD: ["#e3c489", "#e6cc92", "#cf9d6c", "#585f86", "#b08d7e"],
+    cloud: ["#ffffff", "#ffffff", "#ffe1d6", "#b4c0e6", "#ffdcd2"],
+    cloudO:["#7fb0cf", "#6fa8dc", "#b06c86", "#34407a", "#7a5c90"],
+    wall:  ["#f0cd86", "#f3d38c", "#e0a56c", "#8088b0", "#c99d88"],
+    wallD: ["#d9ae62", "#dcb468", "#c3824e", "#5f6790", "#a67b68"],
+    isle:  ["#7fbf9a", "#59b889", "#7a5a8c", "#1c2a58", "#3c3a70"]
   };
   for (const k in PAL) PAL[k] = PAL[k].map(rgb);
   function col(k) {
-    const m = Math.max(0, Math.min(2.999, mood)), i = Math.floor(m), f = m - i, a = PAL[k][i], b = PAL[k][i + 1];
+    const m = dayPos(), i = Math.floor(m) % 5, f = m - Math.floor(m), a = PAL[k][i], b = PAL[k][(i + 1) % 5];
     return "rgb(" + Math.round(a[0] + (b[0] - a[0]) * f) + "," + Math.round(a[1] + (b[1] - a[1]) * f) + "," + Math.round(a[2] + (b[2] - a[2]) * f) + ")";
   }
+  // The day runs morning, midday, golden hour, night, dawn and round again: 0 to 5, where 5 is morning once more.
+  function dayPos() { return ((mood % 5) + 5) % 5; }
   const clamp01 = v => Math.max(0, Math.min(1, v));
   function puff(c, x, y, r) { c.moveTo(x + r, y); c.arc(x, y, r, 0, Math.PI * 2); }
 
@@ -657,7 +662,7 @@
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
     // stars + moon fade in at night
-    const night = clamp01(mood - 2);
+    const dp = dayPos(), night = dp < 3 ? clamp01(dp - 2) : clamp01(4 - dp);
     if (night > 0.02) {
       ctx.fillStyle = "#fff";
       for (let i = 0; i < 34; i++) {
@@ -674,8 +679,9 @@
       ctx.globalAlpha = 1;
     }
     // sun: rises on the right, high at midday, sets on the left
-    const sT = Math.min(1.25, mood / 2), sx = W * (0.8 - 0.6 * sT), sy = HORIZON - 26 - Math.sin(Math.PI * Math.min(1, sT)) * 250 + Math.max(0, sT - 1) * 220;
-    const sa = clamp01(1 - (mood - 2) * 1.6);
+    let sx, sy, sa;
+    if (dp >= 3.5) { sx = W * 0.8; sy = HORIZON - 26 + (5 - dp) * 130; sa = clamp01((dp - 3.5) * 2); }   // rising again before morning
+    else { const sT = Math.min(1.25, dp / 2); sx = W * (0.8 - 0.6 * sT); sy = HORIZON - 26 - Math.sin(Math.PI * Math.min(1, sT)) * 250 + Math.max(0, sT - 1) * 220; sa = clamp01(1 - (dp - 2) * 1.6); }
     if (sa > 0.02) {
       ctx.globalAlpha = sa;
       const sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, 150);
@@ -857,10 +863,18 @@
   }
 
   // ---------- bird ----------
+  let glowCv = null;
+  function glowSprite() {
+    if (glowCv) return glowCv;
+    glowCv = document.createElement("canvas"); glowCv.width = 136; glowCv.height = 124;
+    const g = glowCv.getContext("2d"), r = g.createRadialGradient(68, 64, 4, 68, 64, 60);
+    r.addColorStop(0, "rgba(255,255,255,.55)"); r.addColorStop(0.45, "rgba(255,255,255,.22)"); r.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = r; g.fillRect(0, 0, 136, 124); return glowCv;
+  }
   function drawBird(c, x, y, rot, beat, kind, sprig) {
     const b = BIRDS[kind];
     c.save(); c.translate(x, y); c.rotate(rot); c.scale(b.s * 1.12, b.s * 1.12); c.lineCap = "round";
-    c.shadowColor = "rgba(255,255,255,.6)"; c.shadowBlur = 12;
+    if (c === mainCtx) c.drawImage(glowSprite(), -34, -30, 68, 62); else { c.shadowColor = "rgba(255,255,255,.6)"; c.shadowBlur = 12; }
     c.fillStyle = b.tail; c.beginPath(); c.moveTo(-10, 0); c.lineTo(-26, -7); c.lineTo(-23, 1); c.lineTo(-27, 8); c.closePath(); c.fill();
     c.fillStyle = b.body; c.beginPath(); c.ellipse(0, 1, 15, 9.5, 0, 0, Math.PI * 2); c.fill();
     c.fillStyle = b.head; c.beginPath(); c.arc(12, -6, 7, 0, Math.PI * 2); c.fill();
@@ -906,7 +920,7 @@
   // A column (cloud above, castle below) is drawn once into its own small image and then just stamped each frame.
   const SPR_PAD = 22;
   function drawColumn(c) {
-    const s = canvas.width / W, key = s.toFixed(3) + "|" + mood.toFixed(2);
+    const s = canvas.width / W, key = s.toFixed(3) + "|" + (Math.round(dayPos() * 8) / 8);
     if (!c.spr || c.sprKey !== key) {
       const cv = c.spr || document.createElement("canvas");
       cv.width = Math.ceil((COL_W + SPR_PAD * 2) * s); cv.height = canvas.height;
@@ -942,7 +956,8 @@
   const STEP = 1 / 120;
   function frame(now) {
     // The whole of each frame's real time is used, split into small equal steps, so nothing lurches when a frame runs long or short.
-    const dt = Math.min(0.05, Math.max(0, (now - prev) / 1000)); prev = now;
+    let dt = Math.min(0.05, Math.max(0, (now - prev) / 1000)); prev = now;
+    for (const hz of [60, 120, 90]) { if (Math.abs(dt - 1 / hz) < 0.0022) { dt = 1 / hz; break; } }
     const n = Math.max(1, Math.ceil(dt / STEP));
     for (let i = 0; i < n; i++) update(dt / n);
     const want = state === "ready" ? 0 : Math.max(-0.45, Math.min(1.2, dove.vy / 600));
