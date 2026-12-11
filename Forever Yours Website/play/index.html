@@ -407,6 +407,7 @@
 
   function reset() {
     dove = { y: H * 0.19, vy: 0 };
+    if (cols) cols.forEach(freeColumn);
     cols = []; lights = []; parts = [];
     score = 0; runLights = 0; flash = 0; shake = 0; stage = 0; bannerT = 0;
     mood = ((mood % 5) + 5) % 5; readyMood = mood > 2.5 ? 5 : 0;   // drift on to the nearest morning
@@ -626,7 +627,7 @@
       for (const l of lights) l.x -= SPEED * dt;
       const last = cols[cols.length - 1];
       if (last.x < W + 140 - SPACING) spawn(last.x + SPACING);
-      while (cols.length && cols[0].x < -COL_W - 40) { const o = cols.shift(); if (o.spr && sprPool.length < 6) sprPool.push(o.spr); }
+      while (cols.length && cols[0].x < -COL_W - 40) freeColumn(cols.shift());
       while (lights.length && lights[0].x < -40) lights.shift();
 
       if (save.bird === "golden" && Math.random() < 0.5) parts.push({ x: DOVE_X - 14, y: dove.y + (Math.random() * 12 - 6), vx: -40, vy: -30, life: 0.6, kind: "spark" });
@@ -672,10 +673,11 @@
   };
   for (const k in PAL) PAL[k] = PAL[k].map(rgb);
   function col(k) {
-    const m = dayPos(), i = Math.floor(m) % 5, f = m - Math.floor(m), a = PAL[k][i], b = PAL[k][(i + 1) % 5];
+    const m = palAt >= 0 ? palAt : dayPos(), i = Math.floor(m) % 5, f = m - Math.floor(m), a = PAL[k][i], b = PAL[k][(i + 1) % 5];
     return "rgb(" + Math.round(a[0] + (b[0] - a[0]) * f) + "," + Math.round(a[1] + (b[1] - a[1]) * f) + "," + Math.round(a[2] + (b[2] - a[2]) * f) + ")";
   }
   // The day runs morning, midday, golden hour, night, dawn and round again: 0 to 5, where 5 is morning once more.
+  let palAt = -1;   // when set, colours are taken from that fixed time of day (used while painting castle images)
   function dayPos() { return ((mood % 5) + 5) % 5; }
   const clamp01 = v => Math.max(0, Math.min(1, v));
   function puff(c, x, y, r) { c.moveTo(x + r, y); c.arc(x, y, r, 0, Math.PI * 2); }
@@ -942,23 +944,55 @@
     }
   }
 
-  // A column (cloud above, castle below) is drawn once into its own small image and then just stamped each frame.
+  // Castles are heavy to paint, so each one is painted exactly once, in daylight colours, a second before it comes on screen
+  // (cloud on one frame, castle on the next). The time of day is then laid over that image as a cheap colour wash,
+  // so a changing sky never repaints a castle.
   const SPR_PAD = 22, sprPool = [];
   let sprBusy = false;
+  const WASH = [null, null, [226, 120, 60, 0.26], [44, 70, 170, 0.55], [150, 95, 140, 0.3]];
+  function washNow() {
+    const m = Math.round(dayPos() * 8) / 8 % 5, i = Math.floor(m), f = m - i, a = WASH[i], b = WASH[(i + 1) % 5];
+    if (!a && !b) return null;
+    const x = a || [b[0], b[1], b[2], 0], y = b || [a[0], a[1], a[2], 0], al = x[3] + (y[3] - x[3]) * f;
+    if (al < 0.012) return null;
+    return "rgba(" + Math.round(x[0] + (y[0] - x[0]) * f) + "," + Math.round(x[1] + (y[1] - x[1]) * f) + "," + Math.round(x[2] + (y[2] - x[2]) * f) + "," + al.toFixed(3) + ")";
+  }
+  function sprCanvas(w, h) {
+    const cv = sprPool.pop() || document.createElement("canvas");
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    else { const g = cv.getContext("2d"); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); }
+    return cv;
+  }
+  function freeColumn(c) { for (const k of ["spr", "tin"]) { if (c[k] && sprPool.length < 12) sprPool.push(c[k]); c[k] = null; } }
+  function paintInto(cv, s, fn) {
+    const sc = cv.getContext("2d"); sc.setTransform(s, 0, 0, s, 0, 0);
+    const keep = ctx, kp = palAt; ctx = sc; palAt = 0;
+    try { fn(); } finally { ctx = keep; palAt = kp; }
+  }
   function drawColumn(c) {
-    const s = canvas.width / W, key = s.toFixed(3) + "|" + (Math.round(dayPos() * 8) / 8);
-    if (!c.spr || (c.sprKey !== key && !sprBusy)) {
-      sprBusy = true;
-      const cv = c.spr || sprPool.pop() || document.createElement("canvas");
-      const w = Math.ceil((COL_W + SPR_PAD * 2) * s), h = canvas.height;
-      const sc = cv.getContext("2d");
-      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } else { sc.setTransform(1, 0, 0, 1, 0, 0); sc.clearRect(0, 0, w, h); }
-      sc.setTransform(s, 0, 0, s, 0, 0);
-      const keep = ctx; ctx = sc;
-      try { drawCloudCol(SPR_PAD, c.gy - GAP / 2, c.seed); drawCastle(SPR_PAD, c.gy + GAP / 2, c.seed); } finally { ctx = keep; }
-      c.spr = cv; c.sprKey = key;
+    const s = canvas.width / W, w = Math.ceil((COL_W + SPR_PAD * 2) * s), h = canvas.height;
+    if (c.spr && (c.spr.width !== w || c.spr.height !== h)) freeColumn(c);
+    if (!c.spr) {
+      if (sprBusy) return;
+      sprBusy = true; c.spr = sprCanvas(w, h); c.half = true; c.tinKey = "";
+      paintInto(c.spr, s, () => drawCloudCol(SPR_PAD, c.gy - GAP / 2, c.seed));
+    } else if (c.half && !sprBusy) {
+      sprBusy = true; c.half = false; c.tinKey = "";
+      paintInto(c.spr, s, () => drawCastle(SPR_PAD, c.gy + GAP / 2, c.seed));
     }
-    ctx.drawImage(c.spr, c.x - SPR_PAD, 0, c.spr.width / s, H);
+    const wash = washNow();
+    let img = c.spr;
+    if (wash) {
+      if (c.tinKey !== wash) {
+        if (!c.tin) c.tin = sprCanvas(w, h);
+        const g = c.tin.getContext("2d"); g.setTransform(1, 0, 0, 1, 0, 0);
+        g.globalCompositeOperation = "copy"; g.drawImage(c.spr, 0, 0);
+        g.globalCompositeOperation = "source-atop"; g.fillStyle = wash; g.fillRect(0, 0, w, h);
+        g.globalCompositeOperation = "source-over"; c.tinKey = wash;
+      }
+      img = c.tin;
+    }
+    ctx.drawImage(img, c.x - SPR_PAD, 0, w / s, H);
   }
   function draw() {
     ctx.save();
