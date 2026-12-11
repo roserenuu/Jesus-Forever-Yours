@@ -11,8 +11,11 @@
 <meta property="og:title" content="Fly by Faith: a free Christian game">
 <meta property="og:description" content="Tap to keep the dove flying, collect Bible verses, and climb the leaderboard.">
 <meta property="og:url" content="https://jesusforeveryours.com/play/">
-<meta property="og:image" content="https://jesusforeveryours.com/app-icon.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://jesusforeveryours.com/play/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jesusforeveryours.com/play/share.jpg">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <style>
@@ -218,9 +221,14 @@
   const canvas = document.getElementById("c"), mainCtx = canvas.getContext("2d");
   let ctx = mainCtx;
   const $ = id => document.getElementById(id);
+  // Anonymous daily counters (page visits, runs, download taps, shares). No names or devices are recorded.
+  function track(ev) {
+    try { fetch(SUPABASE_URL + "/rest/v1/rpc/game_track", { method: "POST", keepalive: true, headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_event: ev }) }).catch(() => {}); } catch (e) {}
+  }
+  track("visit");
   document.querySelectorAll("[data-app]").forEach(a => {
     a.href = APP_URL;
-    a.addEventListener("click", () => { if (!save.app) { save.app = true; persist(); toast(tr("goldenOpen")); } });
+    a.addEventListener("click", () => { track("app_tap"); if (!save.app) { save.app = true; persist(); toast(tr("goldenOpen")); } });
   });
 
   // ---------- saved progress (this browser only) ----------
@@ -373,7 +381,7 @@
     cols.push({ x, gy: min + Math.random() * (max - min), passed: false, seed: Math.random() * 10 });
     if (Math.random() < 0.5) lights.push({ x: x + SPACING / 2 + COL_W / 2, y: 80 + Math.random() * (GROUND - 170), got: false });
   }
-  function begin() { state = "play"; bigShown = false; setUI(); dove.vy = FLAP; sfx.flap(); }
+  function begin() { state = "play"; bigShown = false; setUI(); dove.vy = FLAP; sfx.flap(); track("play"); }
   function tap() {
     if (panelOpen || bigShown) return;
     if (state === "ready") begin();
@@ -542,6 +550,7 @@
   $("mSound").addEventListener("click", () => { save.muted = !save.muted; persist(); setUI(); loudOnSilent(); if (!save.muted) sfx.point(); });
   $("bAgain").addEventListener("click", () => { reset(); state = "ready"; bigShown = false; setUI(); });
   function share() {
+    track("share");
     const text = tr("shareText", { n: score }) + " " + SHARE_URL;
     const copy = () => { try { navigator.clipboard.writeText(text).then(() => toast(tr("copied")), () => toast(tr("noCopy"))); } catch (e) { toast(tr("noCopy")); } };
     try { if (navigator.share) { navigator.share({ text }).catch(copy); return; } } catch (e) {}

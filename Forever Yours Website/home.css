@@ -211,3 +211,5 @@ main{overflow:hidden}
 /* "Daily love letters" card uses the real app icon, with iOS-style rounded corners */
 .h-cards .h-card:first-child .h-ic-img{border-radius:22.4%;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
 .h-ic-img[src*="devotional"]{mix-blend-mode:multiply}
+
+.h-game img{border-radius:18px;mix-blend-mode:normal!important;box-shadow:0 14px 30px rgba(0,0,0,.14)}
