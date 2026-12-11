@@ -421,7 +421,7 @@
   function tap() {
     if (panelOpen || bigShown) return;
     if (state === "ready") begin();
-    else if (state === "play") { dove.vy = FLAP; sfx.flap(); }
+    else if (state === "play") { dove.vy = FLAP; tiltNow = Math.min(tiltNow, 0.12); sfx.flap(); }
     else if (performance.now() - overAt > 450) { reset(); dove.y = H * 0.4; begin(); }
   }
   function crownFor(n) { return CROWNS.find(c => n >= c[0]); }
@@ -594,7 +594,9 @@
   }
   $("mShare").addEventListener("click", share); $("bShare").addEventListener("click", share);
 
-  canvas.addEventListener("pointerdown", e => { e.preventDefault(); tap(); });
+  let touchAt = 0;
+  canvas.addEventListener("touchstart", e => { e.preventDefault(); touchAt = performance.now(); tap(); }, { passive: false });
+  canvas.addEventListener("pointerdown", e => { e.preventDefault(); if (e.pointerType === "touch" && performance.now() - touchAt < 500) return; tap(); });
   // Keep the page still on phones: no dragging, rubber-banding or pinch zoom. Only the lists inside menus may scroll.
   document.addEventListener("touchmove", e => { if (!(e.target.closest && e.target.closest(".list"))) e.preventDefault(); }, { passive: false });
   for (const ev of ["gesturestart", "gesturechange", "dblclick"]) document.addEventListener(ev, e => e.preventDefault(), { passive: false });
@@ -989,7 +991,7 @@
     const n = Math.max(1, Math.ceil(dt / STEP));
     for (let i = 0; i < n; i++) update(dt / n);
     const want = state === "ready" ? 0 : Math.max(-0.45, Math.min(1.2, dove.vy / 600));
-    tiltNow += (want - tiltNow) * Math.min(1, dt * 12);
+    tiltNow += (want - tiltNow) * Math.min(1, dt * (want < tiltNow ? 30 : 9));
     const scale = canvas.width / W; ctx.setTransform(scale, 0, 0, scale, 0, 0);
     draw();
     requestAnimationFrame(frame);
