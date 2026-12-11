@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Fly by Faith: A Free Christian Tap-to-Fly Game | Jesus Forever Yours</title>
 <meta name="description" content="Fly by Faith is a free, calm beach game from Jesus Forever Yours. Tap to keep the dove flying, collect Bible verses, and climb the leaderboard. Plays in your browser on any phone.">
 <link rel="canonical" href="https://jesusforeveryours.com/play/">
@@ -18,8 +18,9 @@
 <style>
   :root { --ink:#2a2350; --cream:#fff8ec; --gold:#f6c453; --gold-deep:#e0a02c; --sand:#f3e8d3; }
   * { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; }
+  html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; touch-action: none; }
   body {
+    position: fixed; inset: 0; width: 100%;
     background: linear-gradient(180deg, #dff4fb 0%, #a8dcec 100%);
     color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -29,6 +30,7 @@
   .stage {
     position: relative; container-type: inline-size;
     width: min(100%, calc((100vh - 24px) * 360 / 560), 440px);
+    width: min(100%, calc((100dvh - 24px) * 360 / 560), 440px);
     aspect-ratio: 360 / 560; border-radius: 22px; overflow: hidden;
     box-shadow: 0 24px 60px rgba(30,80,110,.35), 0 0 0 1px rgba(255,255,255,.4);
     user-select: none; -webkit-user-select: none;
@@ -80,7 +82,7 @@
   .sheet { width: 100%; max-height: 100%; display: flex; flex-direction: column; background: var(--cream); border-radius: 20px; border: 2px solid var(--ink); padding: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
   .sheet h2 { font-family: Georgia, serif; font-size: 20px; margin: 0 0 2px; }
   .sheet .hint { font-size: 12px; opacity: .75; margin: 0 0 10px; }
-  .list { overflow-y: auto; display: grid; gap: 8px; text-align: left; padding-right: 2px; }
+  .list { overflow-y: auto; touch-action: pan-y; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; display: grid; gap: 8px; text-align: left; padding-right: 2px; }
   .sheet.vl { background: #fff; border: 1px solid #e7e5e8; color: #272322; }
   .sheet.vl h2 { font: italic 900 27px/1.1 "Playfair Display", Georgia, serif; margin: 8px 0 5px; }
   .sheet.vl .hint.vnum { font-size: 11px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: #8b8790; opacity: 1; margin-bottom: 4px; }
@@ -213,7 +215,8 @@
   const GRAVITY = 1500, FLAP = -430, SPEED = 150, GAP = 150;
   const COL_W = 66, SPACING = 215, OUT = "#2a2350";
 
-  const canvas = document.getElementById("c"), ctx = canvas.getContext("2d");
+  const canvas = document.getElementById("c"), mainCtx = canvas.getContext("2d");
+  let ctx = mainCtx;
   const $ = id => document.getElementById(id);
   document.querySelectorAll("[data-app]").forEach(a => {
     a.href = APP_URL;
@@ -490,6 +493,9 @@
   $("mShare").addEventListener("click", share); $("bShare").addEventListener("click", share);
 
   canvas.addEventListener("pointerdown", e => { e.preventDefault(); tap(); });
+  // Keep the page still on phones: no dragging, rubber-banding or pinch zoom. Only the lists inside menus may scroll.
+  document.addEventListener("touchmove", e => { if (!(e.target.closest && e.target.closest(".list"))) e.preventDefault(); }, { passive: false });
+  for (const ev of ["gesturestart", "gesturechange", "dblclick"]) document.addEventListener(ev, e => e.preventDefault(), { passive: false });
   window.addEventListener("keydown", e => {
     if (e.code !== "Space" && e.code !== "ArrowUp") return;
     if (panelOpen || (e.target && e.target.closest && e.target.closest("button, a, input, select, textarea"))) return;
@@ -819,11 +825,25 @@
     }
   }
 
+  // A column (cloud above, castle below) is drawn once into its own small image and then just stamped each frame.
+  const SPR_PAD = 22;
+  function drawColumn(c) {
+    const s = canvas.width / W, key = s.toFixed(3) + "|" + mood.toFixed(2);
+    if (!c.spr || c.sprKey !== key) {
+      const cv = c.spr || document.createElement("canvas");
+      cv.width = Math.ceil((COL_W + SPR_PAD * 2) * s); cv.height = canvas.height;
+      const sc = cv.getContext("2d"); sc.setTransform(s, 0, 0, s, 0, 0);
+      const keep = ctx; ctx = sc;
+      try { drawCloudCol(SPR_PAD, c.gy - GAP / 2, c.seed); drawCastle(SPR_PAD, c.gy + GAP / 2, c.seed); } finally { ctx = keep; }
+      c.spr = cv; c.sprKey = key;
+    }
+    ctx.drawImage(c.spr, Math.round((c.x - SPR_PAD) * s) / s, 0, c.spr.width / s, H);
+  }
   function draw() {
     ctx.save();
     if (shake > 0) ctx.translate((Math.random() - 0.5) * shake * 26, (Math.random() - 0.5) * shake * 26);
     drawSky(); drawSea(); drawLights();
-    for (const c of cols) { drawCloudCol(c.x, c.gy - GAP / 2, c.seed); drawCastle(c.x, c.gy + GAP / 2, c.seed); }
+    for (const c of cols) drawColumn(c);
     drawSand();
     const tilt = state === "ready" ? 0 : Math.max(-0.45, Math.min(1.2, dove.vy / 600));
     const beat = state === "over" ? 0.3 : Math.sin(t * (state === "ready" ? 9 : 17));
@@ -835,15 +855,19 @@
 
   // ---------- sizing + loop ----------
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 3), scale = (canvas.clientWidth || W) / W * dpr;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), scale = (canvas.clientWidth || W) / W * dpr;
     canvas.width = Math.round(W * scale); canvas.height = Math.round(H * scale);
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
   }
   window.addEventListener("resize", resize);
-  let prev = performance.now(), wasOver = false;
+  let prev = performance.now(), wasOver = false, acc = 0;
+  const STEP = 1 / 120;
   function frame(now) {
-    const dt = Math.min(0.033, (now - prev) / 1000); prev = now;
-    update(dt);
+    // Physics runs in fixed 1/120 s steps, so the flight feels the same on every phone and a slow frame never stutters the jump.
+    acc += Math.min(0.1, (now - prev) / 1000); prev = now;
+    let n = 0;
+    while (acc >= STEP && n < 12) { update(STEP); acc -= STEP; n++; }
+    if (n === 12) acc = 0;
     const scale = canvas.width / W; ctx.setTransform(scale, 0, 0, scale, 0, 0);
     draw();
     requestAnimationFrame(frame);
