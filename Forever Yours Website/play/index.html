@@ -347,12 +347,35 @@
   // Phones only let sound start from a finished tap (finger lifted), not from the touch going down, so wake the sound there.
   // Respect the phone's ring/silent switch: on silent, the game stays quiet.
   function loudOnSilent() { try { if (navigator.audioSession) navigator.audioSession.type = "ambient"; } catch (e) {} }
+  let audioReady = false;
   function unlockAudio() {
+    if (audioReady && ac && ac.state === "running") return;   // already awake: a tap costs nothing here
     loudOnSilent();
     try {
       const a = audio();
       if (a.state !== "running") a.resume();
       const src = a.createBufferSource(); src.buffer = a.createBuffer(1, 1, 22050); src.connect(a.destination); src.start(0);
+      flapBuffer(); audioReady = true;
+    } catch (e) {}
+  }
+  // The flap sound is built once and replayed, so a tap during play does almost no sound work.
+  let flapBuf = null;
+  function flapBuffer() {
+    if (flapBuf || !ac) return flapBuf;
+    const sr = ac.sampleRate, n = Math.floor(sr * 0.12), b = ac.createBuffer(1, n, sr), d = b.getChannelData(0);
+    let ph = 0;
+    for (let i = 0; i < n; i++) {
+      const x = i / n, f = 480 * Math.pow(700 / 480, Math.min(1, x / 0.83));
+      ph += f / sr; const tri = 4 * Math.abs(ph - Math.floor(ph + 0.5)) - 1;
+      d[i] = tri * 0.09 * Math.pow(0.0011, Math.min(1, x / 0.83)) * (x > 0.83 ? Math.max(0, 1 - (x - 0.83) / 0.17) : 1);
+    }
+    return flapBuf = b;
+  }
+  function playFlap() {
+    if (save.muted) return;
+    try {
+      audio(); if (ac.state !== "running") ac.resume();
+      const src = ac.createBufferSource(); src.buffer = flapBuffer(); src.connect(master); src.start();
     } catch (e) {}
   }
   for (const ev of ["touchend", "pointerup", "click", "keydown"]) document.addEventListener(ev, unlockAudio, { capture: true, passive: true });
@@ -370,7 +393,7 @@
     } catch (e) {}
   }
   const sfx = {
-    flap:  () => beep(480, 0.10, "triangle", 0.09, 220),
+    flap:  playFlap,
     point: () => { beep(880, 0.08, "sine", 0.07); beep(1320, 0.12, "sine", 0.07, 0, 0.07); },
     light: () => { beep(1046, 0.09, "sine", 0.06); beep(1568, 0.16, "sine", 0.06, 0, 0.06); },
     hit:   () => { beep(200, 0.28, "sawtooth", 0.08, -140); },
@@ -590,7 +613,7 @@
     const target = state === "ready" ? readyMood : stage;
     mood += (target - mood) * Math.min(1, dt * 0.9);
     for (const p of parts) { p.life -= dt * (p.kind === "text" ? 1.2 : 1.1); p.x += (p.vx || 0) * dt; p.y += (p.vy || 0) * dt; if (p.kind !== "text") p.vy += 380 * dt; }
-    parts = parts.filter(p => p.life > 0);
+    if (parts.length) { let k = 0; for (let i = 0; i < parts.length; i++) if (parts[i].life > 0) parts[k++] = parts[i]; parts.length = k; }
 
     if (state === "ready") { dove.y = H * 0.19 + Math.sin(t * 3) * 7; dove.vy = 0; scroll += 40 * dt; return; }
     dove.vy += GRAVITY * dt; dove.y += dove.vy * dt;
@@ -601,7 +624,7 @@
       for (const l of lights) l.x -= SPEED * dt;
       const last = cols[cols.length - 1];
       if (last.x < W + 140 - SPACING) spawn(last.x + SPACING);
-      while (cols.length && cols[0].x < -COL_W - 40) cols.shift();
+      while (cols.length && cols[0].x < -COL_W - 40) { const o = cols.shift(); if (o.spr && sprPool.length < 6) sprPool.push(o.spr); }
       while (lights.length && lights[0].x < -40) lights.shift();
 
       if (save.bird === "golden" && Math.random() < 0.5) parts.push({ x: DOVE_X - 14, y: dove.y + (Math.random() * 12 - 6), vx: -40, vy: -30, life: 0.6, kind: "spark" });
@@ -918,13 +941,17 @@
   }
 
   // A column (cloud above, castle below) is drawn once into its own small image and then just stamped each frame.
-  const SPR_PAD = 22;
+  const SPR_PAD = 22, sprPool = [];
+  let sprBusy = false;
   function drawColumn(c) {
     const s = canvas.width / W, key = s.toFixed(3) + "|" + (Math.round(dayPos() * 8) / 8);
-    if (!c.spr || c.sprKey !== key) {
-      const cv = c.spr || document.createElement("canvas");
-      cv.width = Math.ceil((COL_W + SPR_PAD * 2) * s); cv.height = canvas.height;
-      const sc = cv.getContext("2d"); sc.setTransform(s, 0, 0, s, 0, 0);
+    if (!c.spr || (c.sprKey !== key && !sprBusy)) {
+      sprBusy = true;
+      const cv = c.spr || sprPool.pop() || document.createElement("canvas");
+      const w = Math.ceil((COL_W + SPR_PAD * 2) * s), h = canvas.height;
+      const sc = cv.getContext("2d");
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } else { sc.setTransform(1, 0, 0, 1, 0, 0); sc.clearRect(0, 0, w, h); }
+      sc.setTransform(s, 0, 0, s, 0, 0);
       const keep = ctx; ctx = sc;
       try { drawCloudCol(SPR_PAD, c.gy - GAP / 2, c.seed); drawCastle(SPR_PAD, c.gy + GAP / 2, c.seed); } finally { ctx = keep; }
       c.spr = cv; c.sprKey = key;
@@ -935,6 +962,7 @@
     ctx.save();
     if (shake > 0) ctx.translate((Math.random() - 0.5) * shake * 26, (Math.random() - 0.5) * shake * 26);
     drawSky(); drawSea(); drawLights();
+    sprBusy = false;
     for (const c of cols) drawColumn(c);
     drawSand();
     const tilt = tiltNow;
