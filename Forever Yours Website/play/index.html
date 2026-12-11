@@ -319,17 +319,31 @@
   const birdOpen = k => { const b = BIRDS[k]; return b.app ? save.app : best >= (b.best || 0); };
 
   // ---------- sound ----------
-  let ac = null;
+  let ac = null, master = null;
+  function audio() {
+    if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = 2; master.connect(ac.destination); }
+    return ac;
+  }
+  // Phones only let sound start from a finished tap (finger lifted), not from the touch going down, so wake the sound there.
+  function unlockAudio() {
+    try {
+      const a = audio();
+      if (a.state !== "running") a.resume();
+      const src = a.createBufferSource(); src.buffer = a.createBuffer(1, 1, 22050); src.connect(a.destination); src.start(0);
+    } catch (e) {}
+  }
+  for (const ev of ["touchend", "pointerup", "click", "keydown"]) document.addEventListener(ev, unlockAudio, { capture: true, passive: true });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && ac && ac.state !== "running") { try { ac.resume(); } catch (e) {} } });
   function beep(freq, dur, type, vol, slide, delay) {
     if (save.muted) return;
     try {
-      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-      if (ac.state === "suspended") ac.resume();
+      audio();
+      if (ac.state !== "running") ac.resume();
       const t0 = ac.currentTime + (delay || 0), o = ac.createOscillator(), g = ac.createGain();
       o.type = type || "sine"; o.frequency.setValueAtTime(freq, t0);
       if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(40, freq + slide), t0 + dur);
       g.gain.setValueAtTime(vol || 0.06, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-      o.connect(g); g.connect(ac.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+      o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + dur + 0.02);
     } catch (e) {}
   }
   const sfx = {
