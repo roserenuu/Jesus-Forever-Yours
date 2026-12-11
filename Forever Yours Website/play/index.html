@@ -837,7 +837,7 @@
       try { drawCloudCol(SPR_PAD, c.gy - GAP / 2, c.seed); drawCastle(SPR_PAD, c.gy + GAP / 2, c.seed); } finally { ctx = keep; }
       c.spr = cv; c.sprKey = key;
     }
-    ctx.drawImage(c.spr, Math.round((c.x - SPR_PAD) * s) / s, 0, c.spr.width / s, H);
+    ctx.drawImage(c.spr, c.x - SPR_PAD, 0, c.spr.width / s, H);
   }
   function draw() {
     ctx.save();
@@ -845,7 +845,7 @@
     drawSky(); drawSea(); drawLights();
     for (const c of cols) drawColumn(c);
     drawSand();
-    const tilt = state === "ready" ? 0 : Math.max(-0.45, Math.min(1.2, dove.vy / 600));
+    const tilt = tiltNow;
     const beat = state === "over" ? 0.3 : Math.sin(t * (state === "ready" ? 9 : 17));
     drawBird(ctx, DOVE_X, dove.y, tilt, beat, save.bird, save.bird !== "eagle");
     drawParts(); drawHud();
@@ -860,14 +860,15 @@
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
   }
   window.addEventListener("resize", resize);
-  let prev = performance.now(), wasOver = false, acc = 0;
+  let prev = performance.now(), wasOver = false, tiltNow = 0;
   const STEP = 1 / 120;
   function frame(now) {
-    // Physics runs in fixed 1/120 s steps, so the flight feels the same on every phone and a slow frame never stutters the jump.
-    acc += Math.min(0.1, (now - prev) / 1000); prev = now;
-    let n = 0;
-    while (acc >= STEP && n < 12) { update(STEP); acc -= STEP; n++; }
-    if (n === 12) acc = 0;
+    // The whole of each frame's real time is used, split into small equal steps, so nothing lurches when a frame runs long or short.
+    const dt = Math.min(0.05, Math.max(0, (now - prev) / 1000)); prev = now;
+    const n = Math.max(1, Math.ceil(dt / STEP));
+    for (let i = 0; i < n; i++) update(dt / n);
+    const want = state === "ready" ? 0 : Math.max(-0.45, Math.min(1.2, dove.vy / 600));
+    tiltNow += (want - tiltNow) * Math.min(1, dt * 12);
     const scale = canvas.width / W; ctx.setTransform(scale, 0, 0, scale, 0, 0);
     draw();
     requestAnimationFrame(frame);
