@@ -72,7 +72,7 @@ Forever Yours is a 24 day Christian devotional of love letters written from God'
 - [Bible verses for a new home](https://jesusforeveryours.com/verses/new-home/): NLT verses for moving into a new home
 - [Bible verses for a new job](https://jesusforeveryours.com/verses/new-job/): NLT verses for starting a new job
 - [Bible verses for a new mom](https://jesusforeveryours.com/verses/new-mom/): NLT verses for a new mom
-- [Bible verses for the new year](https://jesusforeveryours.com/verses/new-year/): NLT verses for a new year
+- [Bible verses for New Year](https://jesusforeveryours.com/verses/new-year/): 20 NLT verses for a fresh start, new year blessings, and a prayer
 - [Bible verses for nurses](https://jesusforeveryours.com/verses/nurses/): NLT verses for nurses and healthcare workers
 - [Bible verses about patience](https://jesusforeveryours.com/verses/patience/): NLT verses about patience and waiting
 - [Bible verses about peace](https://jesusforeveryours.com/verses/peace/): NLT verses about the peace of God
@@ -95,12 +95,16 @@ Forever Yours is a 24 day Christian devotional of love letters written from God'
 
 ## Other languages
 
-Homepages are also published in Arabic, Chinese (Simplified), Danish, Dutch, Filipino, Finnish, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Nepali, Norwegian, Polish, Portuguese (Brazil), Portuguese (Portugal), Russian, Spanish, Swahili, and Swedish. Localized verse pages include German strength, morning, and birthday, plus Hindi and Filipino exam pages, and a Filipino nurses page.
+Homepages are also published in Arabic, Chinese (Simplified), Danish, Dutch, Filipino, Finnish, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Nepali, Norwegian, Polish, Portuguese (Brazil), Portuguese (Portugal), Russian, Spanish, Swahili, and Swedish. Localized verse pages include German strength, morning, birthday, nurses, kids, and Christmas, plus Hindi exam and nurses pages, and Filipino exam and nurses pages.
 
 - [German homepage](https://jesusforeveryours.com/de/)
 - [Bibelverse über Stärke](https://jesusforeveryours.com/de/verses/strength/): Luther 1912 verses about strength
 - [Bibelvers für den Morgen](https://jesusforeveryours.com/de/verses/morning/): Luther 1912 morning verses
 - [Bibelverse zum Geburtstag](https://jesusforeveryours.com/de/verses/birthday/): Luther 1912 birthday verses
+- [Bibelverse für Pflegekräfte](https://jesusforeveryours.com/de/verses/nurses/): Luther 1912 verses for nurses and healthcare workers
+- [Bibelverse für Kinder](https://jesusforeveryours.com/de/verses/kids/): Short Luther 1912 verses for children
+- [Weihnachtsbibelverse](https://jesusforeveryours.com/de/verses/christmas/): Luther 1912 verses for the birth of Jesus
 - [Hindi exam verses](https://jesusforeveryours.com/hi/verses/exams/): IRV verses for exams and study
+- [Hindi nurse verses](https://jesusforeveryours.com/hi/verses/nurses/): IRV verses for nurses and healthcare workers
 - [Filipino exam verses](https://jesusforeveryours.com/fil/verses/exams/): Ang Dating Biblia 1905 verses for exams
 - [Filipino nurse verses](https://jesusforeveryours.com/fil/verses/nurses/): Ang Dating Biblia 1905 verses for nurses and healthcare workers

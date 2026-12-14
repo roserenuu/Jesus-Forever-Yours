@@ -723,21 +723,63 @@
   <url><loc>https://jesusforeveryours.com/verses/safe-travels/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://jesusforeveryours.com/verses/family/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://jesusforeveryours.com/verses/prayer/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://jesusforeveryours.com/verses/christmas/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
+  <url>
+    <loc>https://jesusforeveryours.com/verses/christmas/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jesusforeveryours.com/verses/christmas/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jesusforeveryours.com/de/verses/christmas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jesusforeveryours.com/verses/christmas/"/>
+  </url>
+  <url>
+    <loc>https://jesusforeveryours.com/de/verses/christmas/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jesusforeveryours.com/verses/christmas/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jesusforeveryours.com/de/verses/christmas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jesusforeveryours.com/verses/christmas/"/>
+  </url>
   <url><loc>https://jesusforeveryours.com/verses/money/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://jesusforeveryours.com/verses/teachers/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://jesusforeveryours.com/verses/men/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://jesusforeveryours.com/verses/gods-plan/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://jesusforeveryours.com/verses/kids/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
+  <url>
+    <loc>https://jesusforeveryours.com/verses/kids/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jesusforeveryours.com/verses/kids/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jesusforeveryours.com/de/verses/kids/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jesusforeveryours.com/verses/kids/"/>
+  </url>
+  <url>
+    <loc>https://jesusforeveryours.com/de/verses/kids/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jesusforeveryours.com/verses/kids/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jesusforeveryours.com/de/verses/kids/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jesusforeveryours.com/verses/kids/"/>
+  </url>
   <url>
     <loc>https://jesusforeveryours.com/verses/nurses/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://jesusforeveryours.com/verses/nurses/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jesusforeveryours.com/de/verses/nurses/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://jesusforeveryours.com/hi/verses/nurses/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://jesusforeveryours.com/fil/verses/nurses/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jesusforeveryours.com/verses/nurses/"/>
+  </url>
+  <url>
+    <loc>https://jesusforeveryours.com/de/verses/nurses/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jesusforeveryours.com/verses/nurses/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jesusforeveryours.com/de/verses/nurses/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://jesusforeveryours.com/hi/verses/nurses/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://jesusforeveryours.com/fil/verses/nurses/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jesusforeveryours.com/verses/nurses/"/>
+  </url>
+  <url>
+    <loc>https://jesusforeveryours.com/hi/verses/nurses/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jesusforeveryours.com/verses/nurses/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jesusforeveryours.com/de/verses/nurses/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://jesusforeveryours.com/hi/verses/nurses/"/>
     <xhtml:link rel="alternate" hreflang="fil" href="https://jesusforeveryours.com/fil/verses/nurses/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jesusforeveryours.com/verses/nurses/"/>
   </url>
   <url>
     <loc>https://jesusforeveryours.com/fil/verses/nurses/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://jesusforeveryours.com/verses/nurses/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jesusforeveryours.com/de/verses/nurses/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://jesusforeveryours.com/hi/verses/nurses/"/>
     <xhtml:link rel="alternate" hreflang="fil" href="https://jesusforeveryours.com/fil/verses/nurses/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jesusforeveryours.com/verses/nurses/"/>
   </url>
