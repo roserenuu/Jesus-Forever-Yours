@@ -642,7 +642,18 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://jesusforeveryours.com/de/verses/strength/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jesusforeveryours.com/verses/strength/"/>
   </url>
-  <url><loc>https://jesusforeveryours.com/verses/healing/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
+  <url>
+    <loc>https://jesusforeveryours.com/verses/healing/</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority><changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jesusforeveryours.com/verses/healing/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jesusforeveryours.com/de/verses/healing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jesusforeveryours.com/verses/healing/"/>
+  </url>
+  <url>
+    <loc>https://jesusforeveryours.com/de/verses/healing/</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority><changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jesusforeveryours.com/verses/healing/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jesusforeveryours.com/de/verses/healing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jesusforeveryours.com/verses/healing/"/>
+  </url>
   <url><loc>https://jesusforeveryours.com/verses/hope/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://jesusforeveryours.com/verses/protection/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://jesusforeveryours.com/verses/psalm-91/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
@@ -698,6 +709,15 @@
   <url>
     <loc>https://jesusforeveryours.com/verses/exams/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://jesusforeveryours.com/verses/exams/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jesusforeveryours.com/de/verses/exams/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://jesusforeveryours.com/hi/verses/exams/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://jesusforeveryours.com/fil/verses/exams/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jesusforeveryours.com/verses/exams/"/>
+  </url>
+  <url>
+    <loc>https://jesusforeveryours.com/de/verses/exams/</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority><changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jesusforeveryours.com/verses/exams/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jesusforeveryours.com/de/verses/exams/"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://jesusforeveryours.com/hi/verses/exams/"/>
     <xhtml:link rel="alternate" hreflang="fil" href="https://jesusforeveryours.com/fil/verses/exams/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jesusforeveryours.com/verses/exams/"/>
@@ -705,6 +725,7 @@
   <url>
     <loc>https://jesusforeveryours.com/hi/verses/exams/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://jesusforeveryours.com/verses/exams/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jesusforeveryours.com/de/verses/exams/"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://jesusforeveryours.com/hi/verses/exams/"/>
     <xhtml:link rel="alternate" hreflang="fil" href="https://jesusforeveryours.com/fil/verses/exams/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jesusforeveryours.com/verses/exams/"/>
@@ -712,6 +733,7 @@
   <url>
     <loc>https://jesusforeveryours.com/fil/verses/exams/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://jesusforeveryours.com/verses/exams/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jesusforeveryours.com/de/verses/exams/"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://jesusforeveryours.com/hi/verses/exams/"/>
     <xhtml:link rel="alternate" hreflang="fil" href="https://jesusforeveryours.com/fil/verses/exams/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jesusforeveryours.com/verses/exams/"/>
@@ -740,7 +762,7 @@
   <url><loc>https://jesusforeveryours.com/verses/men/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://jesusforeveryours.com/verses/gods-plan/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
   <url>
-    <loc>https://jesusforeveryours.com/verses/kids/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq>
+    <loc>https://jesusforeveryours.com/verses/kids/</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority><changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://jesusforeveryours.com/verses/kids/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://jesusforeveryours.com/de/verses/kids/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jesusforeveryours.com/verses/kids/"/>
