@@ -684,15 +684,35 @@
   <url><loc>https://jesusforeveryours.com/verses/marriage/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://jesusforeveryours.com/verses/wedding/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
   <url>
-    <loc>https://jesusforeveryours.com/verses/birthday/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority><changefreq>weekly</changefreq>
+    <loc>https://jesusforeveryours.com/verses/birthday/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority><changefreq>weekly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://jesusforeveryours.com/verses/birthday/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://jesusforeveryours.com/de/verses/birthday/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jesusforeveryours.com/es/verses/birthday/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://jesusforeveryours.com/fil/verses/birthday/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jesusforeveryours.com/verses/birthday/"/>
   </url>
   <url>
-    <loc>https://jesusforeveryours.com/de/verses/birthday/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>weekly</changefreq>
+    <loc>https://jesusforeveryours.com/de/verses/birthday/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority><changefreq>weekly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://jesusforeveryours.com/verses/birthday/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://jesusforeveryours.com/de/verses/birthday/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jesusforeveryours.com/es/verses/birthday/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://jesusforeveryours.com/fil/verses/birthday/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jesusforeveryours.com/verses/birthday/"/>
+  </url>
+  <url>
+    <loc>https://jesusforeveryours.com/es/verses/birthday/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority><changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jesusforeveryours.com/verses/birthday/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jesusforeveryours.com/de/verses/birthday/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jesusforeveryours.com/es/verses/birthday/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://jesusforeveryours.com/fil/verses/birthday/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jesusforeveryours.com/verses/birthday/"/>
+  </url>
+  <url>
+    <loc>https://jesusforeveryours.com/fil/verses/birthday/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority><changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jesusforeveryours.com/verses/birthday/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jesusforeveryours.com/de/verses/birthday/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jesusforeveryours.com/es/verses/birthday/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://jesusforeveryours.com/fil/verses/birthday/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jesusforeveryours.com/verses/birthday/"/>
   </url>
   <url><loc>https://jesusforeveryours.com/verses/forgiveness/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
@@ -805,7 +825,18 @@
     <xhtml:link rel="alternate" hreflang="fil" href="https://jesusforeveryours.com/fil/verses/nurses/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jesusforeveryours.com/verses/nurses/"/>
   </url>
-  <url><loc>https://jesusforeveryours.com/verses/new-year/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
+  <url>
+    <loc>https://jesusforeveryours.com/verses/new-year/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority><changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jesusforeveryours.com/verses/new-year/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jesusforeveryours.com/de/verses/new-year/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jesusforeveryours.com/verses/new-year/"/>
+  </url>
+  <url>
+    <loc>https://jesusforeveryours.com/de/verses/new-year/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority><changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jesusforeveryours.com/verses/new-year/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jesusforeveryours.com/de/verses/new-year/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jesusforeveryours.com/verses/new-year/"/>
+  </url>
   <url><loc>https://jesusforeveryours.com/verses/kindness/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://jesusforeveryours.com/verses/heaven/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://jesusforeveryours.com/verses/baptism/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority><changefreq>monthly</changefreq></url>
