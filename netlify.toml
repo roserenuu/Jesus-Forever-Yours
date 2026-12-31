@@ -324,6 +324,28 @@
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "private, no-store"
 
+# Walk With Me: large pictures that rarely change, so browsers keep them for a month
+[[headers]]
+  for = "/walk/s/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+[[headers]]
+  for = "/walk/p/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+[[headers]]
+  for = "/walk/t/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+[[headers]]
+  for = "/walk/map/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+[[headers]]
+  for = "/walk/bible/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
 # llmstxt.org files for AI crawlers
 [[headers]]
   for = "/llms.txt"

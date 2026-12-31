@@ -247,3 +247,7 @@ body.vl .vl-tile span { color: var(--ds-muted); }
   body.vl .vl-prose { padding: 24px 20px 6px; }
   body.vl .vl-prayer { padding: 32px 24px 34px; }
 }
+
+/* ---------- Six menu items on small phones ---------- */
+@media (max-width: 400px) { .hd nav, .jn ul { gap: 16px !important; } }
+@media (max-width: 350px) { .hd nav, .jn ul { gap: 9px !important; } }
